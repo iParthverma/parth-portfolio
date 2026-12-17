@@ -1,0 +1,227 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.motion-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity 700ms var(--motion-ease),
+    transform 700ms var(--motion-ease);
+}
+
+html.motion-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.experience-item:nth-child(2) {
+  transition-delay: 100ms;
+}
+
+.experience-item:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.experience-item:nth-child(4) {
+  transition-delay: 260ms;
+}
+
+.skill-category:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.skill-category:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.skill-category:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.skill-category:nth-child(5) {
+  transition-delay: 320ms;
+}
+
+.skill-category {
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.skill-tags li {
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.role-track {
+  animation: role-marquee-right 75s linear infinite;
+}
+
+.roles-window:hover .role-track,
+.roles-window:focus .role-track {
+  animation-play-state: paused;
+}
+
+.hero-image {
+  animation: hero-image-arrive 1200ms var(--motion-ease) both;
+}
+
+.hero-title {
+  transition: opacity 800ms var(--motion-ease), transform 800ms var(--motion-ease);
+}
+
+.nav a {
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.nav a:hover {
+  transform: translateX(4px);
+}
+
+.menu-toggle {
+  transition: transform 220ms var(--motion-ease);
+}
+
+.menu-toggle[aria-expanded='true'] {
+  transform: rotate(90deg);
+}
+
+.nav.open {
+  animation: menu-enter 220ms var(--motion-ease) both;
+}
+
+.socials a {
+  transition: color 200ms ease, background-color 200ms ease, transform 200ms var(--motion-ease);
+}
+
+.send {
+  transition: background-color 180ms ease, transform 180ms var(--motion-ease), box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .impact-card:hover,
+  .impact-card:focus-visible {
+    transform: translateY(-5px);
+    border-color: rgb(240 191 112 / 54%);
+    background-color: rgb(244 241 233 / 8%);
+    box-shadow: 0 14px 28px rgb(0 0 0 / 18%);
+  }
+
+  .impact-card:hover::before,
+  .impact-card:focus-visible::before {
+    opacity: 1;
+  }
+
+  .impact-card:hover .impact-value,
+  .impact-card:focus-visible .impact-value {
+    transform: scale(1.04);
+  }
+
+  .impact-card:hover .impact-action span,
+  .impact-card:focus-visible .impact-action span {
+    transform: translate(3px, -3px);
+  }
+
+  .skill-category:hover {
+    border-color: rgb(240 191 112 / 44%);
+  }
+
+  .skill-tags li:hover {
+    border-color: rgb(240 191 112 / 48%);
+    background-color: rgb(240 191 112 / 10%);
+    color: var(--paper);
+  }
+
+  .socials a:hover {
+    color: var(--dark);
+    background-color: var(--gold);
+    transform: translateY(-3px);
+  }
+
+  .send:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px #211a0926;
+  }
+}
+
+@keyframes hero-image-arrive {
+  from {
+    transform: scale(1.035);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes role-marquee-right {
+  from {
+    transform: translateX(-33.333333%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes menu-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero-image,
+  .role-track,
+  .nav.open {
+    animation: none;
+  }
+
+  .skill-category,
+  .skill-tags li,
+  .impact-card,
+  .impact-card::before,
+  .impact-value,
+  .impact-action span {
+    transition: none;
+  }
+
+  .roles-window {
+    overflow: visible;
+  }
+
+  .role-track {
+    display: block;
+    width: 100%;
+    transform: none;
+  }
+
+  .role-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .role-group:not([aria-hidden='true']) {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .role-item {
+    min-width: 0;
+    min-height: 82px;
+  }
+
+  .menu-toggle {
+    transition: none;
+  }
+}
