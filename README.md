@@ -18,9 +18,11 @@ npm run build
 npm run preview
 ```
 
-## Deploy with Vercel
+## Deploy with GitHub Pages
 
-Import this repository into Vercel. Use the Vite preset, `npm run build` as the build command, and `dist` as the output directory. Add a custom domain in Vercel and configure the DNS records it provides at your domain registrar.
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds and deploys the site whenever changes are pushed to `main`.
+
+In the repository settings, open **Pages** and select **GitHub Actions** as the publishing source. To use a custom domain, add it in the Pages settings, then configure the DNS records GitHub provides at your domain registrar.
 
 ## Portfolio content
 
