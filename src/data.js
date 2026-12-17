@@ -1,6 +1,8 @@
 // Replace these sample details with your own. Image paths point to public/images.
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
 export const profile = {
- name: 'Parth Verma', fullName: 'Parth Verma', email: 'connectparthverma@gmail.com', hero: '/images/hero-clean.jpg', portrait: '/images/parth-portrait.png',
+ name: 'Parth Verma', fullName: 'Parth Verma', email: 'connectparthverma@gmail.com', hero: publicAsset('images/hero-clean.jpg'), portrait: publicAsset('images/parth-portrait.png'),
  about: '" I turn complex business challenges into meaningful products, actionable insights, and growth opportunities. With over 3 years of experience across Product Management, Fintech, and Revenue Operations, I bring together strategic thinking, data, and technology to build solutions that make a real impact. I believe great products don\'t just solve problems, they create possibilities. "',
  impactMetrics: [
   {value:'$1.5M+',label:'Tracked pipeline reported',context:'Pipeline and KPI dashboards supported leadership decisions.',source:'RapidDev',experienceId:'rapiddev'},
@@ -25,7 +27,7 @@ export const profile = {
  socials: [{label:'LinkedIn',icon:'in',url:'https://www.linkedin.com/in/connectparth/'},{label:'Instagram',icon:'',url:'https://www.instagram.com/_iparthverma?cnvx=MWlqejQwZWp0ajR4ag=='},{label:'GitHub',icon:'',url:'https://github.com/iParthverma'},{label:'Topmate',icon:'',url:'https://topmate.io/connectparth'}],
  experience: [
   {
-   id:'rapiddev',logo:'/images/rapiddev-experience-logo.png',logoAlt:'RapidDev logo and Clutch 100 Fastest Growth 2024 badge',logoWidth:1024,logoHeight:661,title:'Revenue and Growth Operations Manager',company:'RapidDev',location:'Boston, US (Remote)',
+   id:'rapiddev',logo:publicAsset('images/rapiddev-experience-logo.png'),logoAlt:'RapidDev logo and Clutch 100 Fastest Growth 2024 badge',logoWidth:1024,logoHeight:661,title:'Revenue and Growth Operations Manager',company:'RapidDev',location:'Boston, US (Remote)',
    start:'Jan 2026',startDate:'2026-01',end:'Oct 2026',endDate:'2026-10',
    highlights:[
     'Ran weekly-to-quarterly business reviews, preparing pipeline and KPI reports and AI-driven dashboards that supported leadership decisions on $1.5M+ in tracked pipeline.',
@@ -38,7 +40,7 @@ export const profile = {
    skills:['Revenue Operations','KPI & Pipeline Reporting','Salesforce','Zapier','AI Workflows','Process Documentation','Stakeholder Management']
   },
   {
-   id:'iifl',logo:'/images/iifl-finance-logo.png',logoAlt:'IIFL Finance logo',logoWidth:912,logoHeight:411,title:'Product and Portfolio Manager',company:'IIFL Finance',location:'Gurugram, India',
+   id:'iifl',logo:publicAsset('images/iifl-finance-logo.png'),logoAlt:'IIFL Finance logo',logoWidth:912,logoHeight:411,title:'Product and Portfolio Manager',company:'IIFL Finance',location:'Gurugram, India',
    start:'Jul 2025',startDate:'2025-07',end:'Jan 2026',endDate:'2026-01',
    highlights:[
     'Owned go-to-market planning and business case development for fintech product lines, contributing to a 25% revenue uplift within 6 months.',
@@ -49,7 +51,7 @@ export const profile = {
    skills:['Fintech Product Management','Go-to-Market Planning','Business Case Development','Digital Payments','Cross-Functional Delivery','Client Workshops']
   },
   {
-   id:'builder-ai',logo:'/images/builderai-logo.png',logoAlt:'Builder.ai logo',logoWidth:1464,logoHeight:768,title:'Partner Operations and Enablement Executive',company:'Builder.ai',location:'Gurugram, India',
+   id:'builder-ai',logo:publicAsset('images/builderai-logo.png'),logoAlt:'Builder.ai logo',logoWidth:1464,logoHeight:768,title:'Partner Operations and Enablement Executive',company:'Builder.ai',location:'Gurugram, India',
    start:'Nov 2022',startDate:'2022-11',end:'May 2025',endDate:'2025-05',
    highlights:[
     'Analyzed pipeline and lead data to identify data quality issues and implemented fraud detection controls that contributed to a 20% revenue uplift.',
